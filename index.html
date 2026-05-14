@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人记账工具</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <p class="eyebrow" id="currentMonth"></p>
+        <input class="hero-title-input" id="heroTitleInput" type="text" aria-label="首页标题" />
+        <input class="hero-subtitle-input" id="heroSubtitleInput" type="text" aria-label="首页副标题" />
+        <a class="hero-button" href="#bookkeeping">开始记账</a>
+      </section>
+
+      <section class="dashboard" aria-label="核心数据">
+        <article class="metric-card emphasis">
+          <span>剩余可用金额</span>
+          <strong id="remainingDisplay">¥0.00</strong>
+          <small>预算扣除本月支出后的余额</small>
+        </article>
+        <article class="metric-card">
+          <span>今日支出</span>
+          <strong id="todayDisplay">¥0.00</strong>
+        </article>
+        <article class="metric-card">
+          <span>本月总支出</span>
+          <strong id="monthSpentDisplay">¥0.00</strong>
+        </article>
+        <article class="metric-card">
+          <span>本月预算</span>
+          <strong id="budgetDisplay">¥0.00</strong>
+        </article>
+      </section>
+
+      <section class="work-area" id="bookkeeping">
+        <article class="card form-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">记录</p>
+              <h2>添加一笔支出</h2>
+            </div>
+          </div>
+
+          <label>
+            本月预算
+            <input id="budgetInput" type="number" min="0" step="0.01" placeholder="例如 3000" />
+          </label>
+
+          <form id="expenseForm" class="expense-form">
+            <label>
+              金额
+              <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="例如 35" required />
+            </label>
+
+            <label>
+              分类
+              <select id="expenseCategory" required>
+                <option value="">选择分类</option>
+                <option value="日常用餐">日常用餐</option>
+                <option value="饮料">饮料</option>
+                <option value="零食">零食</option>
+                <option value="交通">交通</option>
+                <option value="购物">购物</option>
+                <option value="娱乐">娱乐</option>
+                <option value="生活">生活</option>
+                <option value="其他">其他</option>
+              </select>
+            </label>
+
+            <label>
+              自定义标签
+              <input id="customCategory" type="text" maxlength="12" placeholder="例如 学习、宠物、医疗" />
+            </label>
+
+            <label>
+              备注
+              <input id="expenseNote" type="text" maxlength="40" placeholder="例如 午餐、地铁、电影" />
+            </label>
+
+            <label>
+              日期
+              <input id="expenseDate" type="date" required />
+            </label>
+
+            <div class="date-number-row" aria-label="手动输入日期">
+              <label>
+                月
+                <input id="expenseMonth" type="number" min="1" max="12" step="1" />
+              </label>
+              <label>
+                日
+                <input id="expenseDay" type="number" min="1" max="31" step="1" />
+              </label>
+            </div>
+
+            <button type="submit">添加记录</button>
+          </form>
+
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="chartTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">统计</p>
+            <h2 id="chartTitle">支出占比</h2>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-panel">
+            <h3>支出分类占比</h3>
+            <div class="canvas-wrap">
+              <canvas id="categoryChart" width="220" height="220" aria-label="支出分类占比图"></canvas>
+            </div>
+            <ul class="legend" id="categoryLegend"></ul>
+          </div>
+          <div class="chart-panel">
+            <h3>预算剩余占比</h3>
+            <div class="canvas-wrap">
+              <canvas id="budgetChart" width="220" height="220" aria-label="预算剩余占比图"></canvas>
+            </div>
+            <ul class="legend" id="budgetLegend"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card daily-card" aria-labelledby="dailyTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">趋势</p>
+            <h2 id="dailyTitle">每日支出</h2>
+          </div>
+        </div>
+
+        <div class="daily-bars" id="dailyBars"></div>
+      </section>
+
+      <section class="card records-card" aria-labelledby="recordsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">最近</p>
+            <h2 id="recordsTitle">最近支出记录</h2>
+          </div>
+          <button class="ghost-button" id="clearButton" type="button">清空记录</button>
+        </div>
+
+        <ul class="record-list" id="recordList"></ul>
+        <button class="ghost-button expand-button" id="recordToggleButton" type="button">展开全部</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
